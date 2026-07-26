@@ -3,6 +3,7 @@
   "displayName": "MTZ_comment",
   "description": "hide comments that arent from extension",
   "version": "0.0.1",
+  "publisher": "mateo",
   "engines": {
     "vscode": "^1.125.0"
   },
@@ -18,7 +19,7 @@
   "contributes": {
     "commands": [{
       "command": "button_press",
-      "title": "Hello World"
+      "title": "button_press"
     }]
   },
   "scripts": {

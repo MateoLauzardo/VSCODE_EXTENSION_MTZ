@@ -21,6 +21,7 @@ def find_comments(source_text):
     """
     reader = io.StringIO(source_text).readline
 
+    # holds all the comments token found.
     comments = []
 
     try:
@@ -64,9 +65,10 @@ def build_result(comments):
         if not is_plain(token.string):
             continue  # tagged -> keep visible -> don't hide
 
-
-        start_row, start_col = token.start   # (row, col), row is 1-based
-        end_row, end_col = token.end
+        
+        
+        start_row, start_col = token.start   # (row, col), row is 1-based -> start
+        end_row, end_col = token.end # (row, col), row is 1-based -> end
 
 
         result.append({
@@ -79,7 +81,8 @@ def build_result(comments):
 
 
 if __name__ == "__main__":
-    ##TODO - 1. read ALL piped-in text -> this grabs the entire source file as a single string
+    
+    # NOTE -> receives the source from stdin in .JS
     source_text = sys.stdin.read()
 
     # 2. tokenize → real comment tokens
