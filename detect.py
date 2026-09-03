@@ -28,7 +28,7 @@ def find_comments(source_text):
         for token in tokenize.generate_tokens(reader):
             if token.type == tokenize.COMMENT:
                 comments.append(token)
-    except (tokenize.TokenError, IndentationError, SyntaxError):
+    except (tokenize.TokenError, IndentationError, SyntaxError, UnicodeError):
         pass
 
     return comments
@@ -83,6 +83,10 @@ def build_result(comments):
 if __name__ == "__main__":
     
     # NOTE -> receives the source from stdin in .JS
+    # Node sends the text as UTF-8, but on Windows python decodes stdin as cp1252
+    # by default. That turns bytes like 0x9d (part of chars such as "❚") into lone
+    # surrogates, which then blow up inside tokenize. Read as UTF-8 to match Node.
+    sys.stdin.reconfigure(encoding="utf-8")
     source_text = sys.stdin.read()
 
     # 2. tokenize → real comment tokens
